@@ -1,5 +1,7 @@
 package com.pluralsight.ryeanddine.model;
+
 import java.math.BigDecimal;
+
 public class Drink implements Priceable {
 
     private static final BigDecimal SMALL_PRICE = new BigDecimal("2.00");
@@ -10,7 +12,7 @@ public class Drink implements Priceable {
     private String flavor;
 
     public Drink(String size, String flavor) {
-        this.size = size;
+        this.size = size.toLowerCase();
         this.flavor = flavor;
     }
 
@@ -23,8 +25,8 @@ public class Drink implements Priceable {
     }
 
     @Override
-    public  BigDecimal getPrice() {
-        switch (size.toLowerCase()) {
+    public BigDecimal getPrice() {
+        switch (size) {
             case "small":
                 return SMALL_PRICE;
             case "medium":
