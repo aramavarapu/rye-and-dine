@@ -1,6 +1,7 @@
 package com.pluralsight.ryeanddine.ui;
 import com.pluralsight.ryeanddine.model.Order;
 import com.pluralsight.ryeanddine.model.Drink;
+import com.pluralsight.ryeanddine.model.Chips;
 import java.util.Scanner;
 public class UserInterface {
 
@@ -48,7 +49,7 @@ public class UserInterface {
             switch (choice) {
                 case "1" -> addSandwich();
                 case "2" -> addDrink(order);
-                case "3" -> addChips();
+                case "3" -> addChips(order);
                 case "4" -> checkout();
                 case "0" -> {
                     System.out.println("Order Canceled");
@@ -86,8 +87,17 @@ public class UserInterface {
         System.out.println(size + " " + flavor + " added to your order!");
     }
 
-    private void addChips() {
-        System.out.println("TODO: addChips");
+    private void addChips(Order order) {
+        System.out.println("--- Add Chips ---");
+
+        System.out.print("Choose your chip type: ");
+        String chipType = scanner.nextLine().trim();
+
+        Chips chips = new Chips(chipType);
+
+        order.add(chips);
+
+        System.out.println(chipType + " chips added to your order!");
     }
 
     private void checkout() {
