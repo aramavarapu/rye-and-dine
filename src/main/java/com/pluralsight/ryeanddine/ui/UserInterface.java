@@ -1,8 +1,6 @@
 package com.pluralsight.ryeanddine.ui;
-import com.pluralsight.ryeanddine.model.Order;
-import com.pluralsight.ryeanddine.model.Drink;
-import com.pluralsight.ryeanddine.model.Chips;
-import com.pluralsight.ryeanddine.model.Priceable;
+import com.pluralsight.ryeanddine.model.*;
+
 import java.util.Scanner;
 public class UserInterface {
 
@@ -49,7 +47,7 @@ public class UserInterface {
             String choice = scanner.nextLine().trim();
 
             switch (choice) {
-                case "1" -> addSandwich();
+                case "1" -> addSandwich(order);
                 case "2" -> addDrink(order);
                 case "3" -> addChips(order);
                 case "4" -> checkout();
@@ -62,8 +60,12 @@ public class UserInterface {
         }
     }
 
-    private void addSandwich() {
-        System.out.println("TODO: addSandwich");
+    private void addSandwich(Order order) {
+        String bread = chooseBread();
+        int size = chooseSize();
+
+        Sandwich sandwich = new Sandwich(bread, size, false);
+        order.add(sandwich);
     }
 
     private void addDrink(Order order) {
@@ -119,5 +121,52 @@ public class UserInterface {
 
     private void checkout() {
         System.out.println("TODO: checkout");
+    }
+
+    private String chooseBread() {
+        System.out.println("Choose your bread:");
+        System.out.println("1) White");
+        System.out.println("2) Wheat");
+        System.out.println("3) Rye");
+        System.out.println("4) Wrap");
+        System.out.print("Choose an option: ");
+
+        String choice = scanner.nextLine().trim();
+
+        switch (choice) {
+            case "1":
+                return "White";
+            case "2":
+                return "Wheat";
+            case "3":
+                return "Rye";
+            case "4":
+                return "Wrap";
+            default:
+                System.out.println("That is not an option.");
+                return chooseBread();
+        }
+    }
+
+    private int chooseSize() {
+        System.out.println("Choose your sandwich size:");
+        System.out.println("1) 4 inch");
+        System.out.println("2) 8 inch");
+        System.out.println("3) 12 inch");
+        System.out.print("Choose an option: ");
+
+        String choice = scanner.nextLine().trim();
+
+        switch (choice) {
+            case "1":
+                return 4;
+            case "2":
+                return 8;
+            case "3":
+                return 12;
+            default:
+                System.out.println("That is not an option.");
+                return chooseSize();
+        }
     }
 }
