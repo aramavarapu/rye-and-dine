@@ -1,11 +1,16 @@
 package com.pluralsight.ryeanddine.ui;
 import com.pluralsight.ryeanddine.model.*;
+
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Scanner;
 public class UserInterface {
 
     private static final List<String> MEATS = List.of("Steak", "Ham", "Salami", "Roast Beef", "Chicken", "Bacon");
     private static final List<String> CHEESES = List.of("American", "Provolone", "Cheddar", "Swiss");
+    private static final List <String> REGULAR_TOPPINGS = List.of("Lettuce", "Peppers", "Onions", "Tomatoes", "Jalapeños", "Cucumbers", "Pickles", "Guacamole", "Mushrooms");
+    private static final List<String> SAUCES = List.of("Mayo", "Mustard", "Ketchup", "Italian", "Thousand Island", "Vinaigrette");
+    private static final List<String> SIDES = List.of("Au Jus", "Sauce");
 
     private Scanner scanner = new Scanner(System.in);
 
@@ -71,6 +76,20 @@ public class UserInterface {
 
         addPremiumToppings(sandwich, "meat", MEATS);
         addPremiumToppings(sandwich, "cheese", CHEESES);
+
+        for (String name : chooseMany("topping", REGULAR_TOPPINGS)) {
+            sandwich.addTopping(new RegularTopping(name));
+        }
+
+        for (String name : chooseMany("sauce", SAUCES)) {
+            sandwich.addSauce(name);
+        }
+
+        for (String name: chooseMany("side", SIDES)) {
+            sandwich.addSide(name);
+        }
+
+        sandwich.setToasted(askYesNo("Would you like the sandwich toasted?"));
 
         order.add(sandwich);
     }
@@ -202,6 +221,34 @@ public class UserInterface {
                 System.out.println("That is not an option.");
             }
         }
+    }
+
+    private List<String> chooseMany(String kind, List<String> choices) {
+
+        List<String> chosen = new ArrayList<>();
+        boolean adding = true;
+
+        while (adding) {
+            System.out.println();
+            System.out.println("Add a " + kind + " (0 when you're done):");
+            for (int i = 0; i < choices.size(); i++) {
+                System.out.println(" " + (i + 1) + ") " + choices.get(i));
+            }
+            System.out.print("Your choice: ");
+
+            int number = readNumber(scanner.nextLine().trim());
+
+            if (number == 0) {
+                adding = false;
+            } else if (number >= 1 && number <= choices.size()) {
+                String name = choices.get(number - 1);
+                chosen.add(name);
+                System.out.println(name + " added");
+            } else {
+                System.out.println("That is not an option");
+            }
+        }
+        return chosen;
     }
 
     private int readNumber(String input) {
