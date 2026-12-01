@@ -2,6 +2,7 @@ package com.pluralsight.ryeanddine.ui;
 import com.pluralsight.ryeanddine.model.Order;
 import com.pluralsight.ryeanddine.model.Drink;
 import com.pluralsight.ryeanddine.model.Chips;
+import com.pluralsight.ryeanddine.model.Priceable;
 import java.util.Scanner;
 public class UserInterface {
 
@@ -35,6 +36,7 @@ public class UserInterface {
         boolean ordering = true;
 
         while (ordering) {
+            displayOrder(order);
             System.out.println();
             System.out.println("--- Your Order ---");
             System.out.println("1) Add Sandwich");
@@ -98,6 +100,21 @@ public class UserInterface {
         order.add(chips);
 
         System.out.println(chipType + " chips added to your order!");
+    }
+
+    private void displayOrder(Order order) {
+        System.out.println("--- Order So Far ---");
+
+
+        if (!order.isValid()) {
+            System.out.println("No items added yet.");
+            return;
+        }
+
+        for (Priceable item : order.getItems()) {
+            System.out.println(item.getClass().getSimpleName() + " - $" + item.getPrice().toPlainString());
+        }
+
     }
 
     private void checkout() {
