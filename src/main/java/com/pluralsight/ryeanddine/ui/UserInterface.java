@@ -1,8 +1,11 @@
 package com.pluralsight.ryeanddine.ui;
 import com.pluralsight.ryeanddine.model.*;
-
+import java.util.List;
 import java.util.Scanner;
 public class UserInterface {
+
+    private static final List<String> MEATS = List.of("Steak", "Ham", "Salami", "Roast Beef", "Chicken", "Bacon");
+    private static final List<String> CHEESES = List.of("American", "Provolone", "Cheddar", "Swiss");
 
     private Scanner scanner = new Scanner(System.in);
 
@@ -24,7 +27,7 @@ public class UserInterface {
                     System.out.println("Goodbye!");
                     running = false;
                 }
-                default -> System.out.println("That is not a option. Enter 1 or 0.");
+                default -> System.out.println("That is not an option. Enter 1 or 0.");
             }
         }
     }
@@ -55,7 +58,7 @@ public class UserInterface {
                     System.out.println("Order Canceled");
                     ordering = false;
                 }
-                default -> System.out.println("That is not a option.");
+                default -> System.out.println("That is not an option.");
             }
         }
     }
@@ -65,6 +68,10 @@ public class UserInterface {
         int size = chooseSize();
 
         Sandwich sandwich = new Sandwich(bread, size, false);
+
+        addPremiumToppings(sandwich, "meat", MEATS);
+        addPremiumToppings(sandwich, "cheese", CHEESES);
+
         order.add(sandwich);
     }
 
@@ -167,6 +174,58 @@ public class UserInterface {
             default:
                 System.out.println("That is not an option.");
                 return chooseSize();
+        }
+    }
+
+    private void addPremiumToppings(Sandwich sandwich, String type, List<String> choices) {
+        boolean adding = true;
+
+        while (adding) {
+            System.out.println();
+            System.out.println("Add a " + type + " (0 when you're done):");
+            for (int i = 0; i < choices.size(); i++) {
+                System.out.println(" " + (i + 1) + ") " + choices.get(i));
+            }
+            System.out.print("Your choice: ");
+
+            int number = readNumber(scanner.nextLine().trim());
+
+            if (number == 0) {
+                adding = false;
+            } else if (number >= 1 && number <= choices.size()) {
+                String name = choices.get(number - 1);
+
+                PremiumTopping topping = new PremiumTopping(name, type);
+                topping.setExtra(askYesNo("Extra " + name + "?"));
+                sandwich.addTopping(topping);
+
+                System.out.println(name + " added");
+            } else {
+                System.out.println("That is not an option.");
+            }
+        }
+    }
+
+    private int readNumber(String input) {
+        try {
+            return Integer.parseInt(input);
+        } catch (NumberFormatException e) {
+            return -1;
+        }
+    }
+
+    private boolean askYesNo(String question) {
+        while (true) {
+            System.out.print(question + " (y/n): ");
+            String answer = scanner.nextLine().trim();
+
+            if (answer.equalsIgnoreCase("y")) {
+                return true;
+            }
+            if (answer.equalsIgnoreCase("n")){
+                return false;
+            }
+            System.out.println("Please enter y or n");
         }
     }
 }
