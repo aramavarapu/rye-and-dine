@@ -1,7 +1,5 @@
 package com.pluralsight.ryeanddine.model;
-
 import java.math.BigDecimal;
-
 public class Drink implements Priceable {
 
     private static final BigDecimal SMALL_PRICE = new BigDecimal("2.00");
