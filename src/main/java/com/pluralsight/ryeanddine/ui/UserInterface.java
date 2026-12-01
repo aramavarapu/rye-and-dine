@@ -88,8 +88,7 @@ public class UserInterface {
             size = scanner.nextLine().trim();
         }
 
-        System.out.print("Choose a flavor: ");
-        String flavor = scanner.nextLine().trim();
+        String flavor = askForText("Choose a flavor: ");
 
         Drink drink = new Drink(size, flavor);
 
@@ -101,8 +100,7 @@ public class UserInterface {
     private void addChips(Order order) {
         System.out.println("--- Add Chips ---");
 
-        System.out.print("Choose your chip type: ");
-        String chipType = scanner.nextLine().trim();
+        String chipType = askForText("Choose your chip type: ");
 
         Chips chips = new Chips(chipType);
 
@@ -226,6 +224,18 @@ public class UserInterface {
                 return false;
             }
             System.out.println("Please enter y or n");
+        }
+    }
+
+    private String askForText(String question) {
+        while (true) {
+            System.out.print(question);
+            String answer = scanner.nextLine().trim();
+
+            if (!answer.isEmpty()) {
+                return answer;
+            }
+            System.out.println("Please enter something");
         }
     }
 }
