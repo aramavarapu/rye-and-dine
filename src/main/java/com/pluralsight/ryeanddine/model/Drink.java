@@ -24,7 +24,7 @@ public class Drink implements Priceable {
 
     @Override
     public  BigDecimal getPrice() {
-        switch (size) {
+        switch (size.toLowerCase()) {
             case "Small":
                 return SMALL_PRICE;
             case "Medium":
