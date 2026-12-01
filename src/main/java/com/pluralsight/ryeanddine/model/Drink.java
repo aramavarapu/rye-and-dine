@@ -25,11 +25,11 @@ public class Drink implements Priceable {
     @Override
     public  BigDecimal getPrice() {
         switch (size.toLowerCase()) {
-            case "Small":
+            case "small":
                 return SMALL_PRICE;
-            case "Medium":
+            case "medium":
                 return MEDIUM_PRICE;
-            case "Large":
+            case "large":
                 return LARGE_PRICE;
             default:
                 throw new IllegalStateException("Unknown drink size: " + size);
