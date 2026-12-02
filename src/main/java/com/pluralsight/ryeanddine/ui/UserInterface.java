@@ -58,7 +58,11 @@ public class UserInterface {
                 case "1" -> addSandwich(order);
                 case "2" -> addDrink(order);
                 case "3" -> addChips(order);
-                case "4" -> checkout(order);
+                case "4" -> {
+                    if (checkout(order)) {
+                        ordering = false;
+                    }
+                }
                 case "0" -> {
                     System.out.println("Order Canceled");
                     ordering = false;
@@ -143,15 +147,37 @@ public class UserInterface {
 
     }
 
-    private void checkout(Order order) {
+    private boolean checkout(Order order) {
 
         if (!order.isValid()) {
             System.out.println("Your order is empty. Add a sandwich, drink, or chips before checking out.");
-            return;
+            return false;
         }
         System.out.println();
         System.out.println("=== Checkout ===");
-        System.out.println(builderOrderText(order));
+        System.out.print(builderOrderText(order));
+
+        while (true) {
+            System.out.println();
+            System.out.println("1) Confirm");
+            System.out.println("0) Cancel");
+            System.out.print("Choose an option: ");
+
+            String choice = scanner.nextLine().trim();
+
+            switch (choice) {
+                case "1" -> {
+                    System.out.println("TODO: save receipt");
+                    System.out.println("Thank you for your order!");
+                    return true;
+                }
+                case "0" -> {
+                    System.out.println("Order Canceled");
+                    return true;
+                }
+                default -> System.out.println("That is not an option.");
+            }
+        }
     }
 
     private String builderOrderText(Order order) {
