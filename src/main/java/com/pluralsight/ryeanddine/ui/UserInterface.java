@@ -144,6 +144,11 @@ public class UserInterface {
     }
 
     private void checkout(Order order) {
+
+        if (!order.isValid()) {
+            System.out.println("Your order is empty. Add a sandwich, drink, or chips before checking out.");
+            return;
+        }
         System.out.println();
         System.out.println("=== Checkout ===");
         System.out.println(builderOrderText(order));
