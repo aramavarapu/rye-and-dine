@@ -1,6 +1,8 @@
 package com.pluralsight.ryeanddine.ui;
+import com.pluralsight.ryeanddine.data.ReceiptWriter;
 import com.pluralsight.ryeanddine.model.*;
 
+import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Scanner;
@@ -167,9 +169,16 @@ public class UserInterface {
 
             switch (choice) {
                 case "1" -> {
-                    System.out.println("TODO: save receipt");
-                    System.out.println("Thank you for your order!");
-                    return true;
+                    try {
+                        ReceiptWriter receiptWriter = new ReceiptWriter();
+                        receiptWriter.saveReceipt(builderOrderText(order));
+
+                        System.out.println("Thank you for the order!");
+                        return true;
+                    } catch (IOException e) {
+                        System.out.println("Could not save receipt.");
+                        return false;
+                    }
                 }
                 case "0" -> {
                     System.out.println("Order Canceled");
