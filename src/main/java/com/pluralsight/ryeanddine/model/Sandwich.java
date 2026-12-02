@@ -24,6 +24,10 @@ public class Sandwich implements Priceable {
         return bread;
     }
 
+    public String getName() {
+        return "Sandwich";
+    }
+
     public int getSize() {
         return size;
     }

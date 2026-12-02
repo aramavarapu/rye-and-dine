@@ -11,7 +11,7 @@ public class UserInterface {
     private static final List<String> MEATS = List.of("Steak", "Ham", "Salami", "Roast Beef", "Chicken", "Bacon");
     private static final List<String> CHEESES = List.of("American", "Provolone", "Cheddar", "Swiss");
     private static final List <String> REGULAR_TOPPINGS = List.of("Lettuce", "Peppers", "Onions", "Tomatoes", "Jalapeños", "Cucumbers", "Pickles", "Guacamole", "Mushrooms");
-    private static final List<String> SAUCES = List.of("Mayo", "Mustard", "Ketchup", "Italian", "Thousand Island", "Vinaigrette");
+    private static final List<String> SAUCES = List.of("Mayo", "Mustard", "Ketchup", "Italian", "Thousand Island", "Vinaigrette", "Ranch");
     private static final List<String> SIDES = List.of("Au Jus", "Sauce");
 
     private Scanner scanner = new Scanner(System.in);
@@ -75,10 +75,63 @@ public class UserInterface {
     }
 
     private void addSandwich(Order order) {
-        String bread = chooseBread();
-        int size = chooseSize();
+        Sandwich sandwich = chooseSandwichStart();
 
-        Sandwich sandwich = new Sandwich(bread, size, false);
+        if (sandwich == null) {
+
+            String bread = chooseBread();
+            int size = chooseSize();
+
+            sandwich = new Sandwich(bread, size, false);
+            addToppings(sandwich);
+        } else {
+            customizeSandwich(sandwich);
+        }
+
+        sandwich.setToasted(askYesNo("Would you like the sandwich toasted?"));
+
+        order.add(sandwich);
+    }
+
+    private Sandwich chooseSandwichStart() {
+        System.out.println();
+        System.out.println("What would you like?");
+        System.out.println("1) Build your own");
+        System.out.println("2) BLT");
+        System.out.println("3) Philly Cheese Steak");
+        System.out.println("4) Italian Sub");
+        System.out.println("5) French Dip");
+        System.out.println("6) Chicken Ranch Wrap");
+        System.out.println("7) Veggie Delight");
+        System.out.println("8) Rye Reuben");
+        System.out.print("Choose an option: ");
+
+        String choice = scanner.nextLine().trim();
+
+        switch (choice) {
+            case "1":
+                return null;
+            case "2":
+                return new BLT();
+            case "3":
+                return new PhillyCheeseSteak();
+            case "4":
+                return new ItalianSub();
+            case "5":
+                return new FrenchDip();
+            case "6":
+                return new ChickenRanchWrap();
+            case "7":
+                return new VeggieDelight();
+            case "8":
+                return new RyeReuben();
+            default:
+                System.out.println("This is not an option");
+                return chooseSandwichStart();
+        }
+    }
+
+    private void addToppings(Sandwich sandwich) {
 
         addPremiumToppings(sandwich, "meat", MEATS);
         addPremiumToppings(sandwich, "cheese", CHEESES);
@@ -91,13 +144,50 @@ public class UserInterface {
             sandwich.addSauce(name);
         }
 
-        for (String name: chooseMany("side", SIDES)) {
+        for (String name : chooseMany("side", SIDES)) {
             sandwich.addSide(name);
         }
+    }
 
-        sandwich.setToasted(askYesNo("Would you like the sandwich toasted?"));
+    private void customizeSandwich(Sandwich sandwich) {
+        System.out.println();
+        System.out.print("Your " + sandwich.getName() + " comes with:");
+        System.out.println();
+        System.out.print(describeSandwich(sandwich));
 
-        order.add(sandwich);
+        if (askYesNo("Would you like to remove anything?")) {
+            removeItems("topping", sandwich.getToppings());
+            removeItems("sauce", sandwich.getSauces());
+            removeItems("side", sandwich.getSides());
+        }
+
+        if (askYesNo("Would you like to add anything?")) {
+            addToppings(sandwich);
+        }
+    }
+
+    private void removeItems(String kind, List<?> items) {
+        boolean removing = true;
+
+        while (removing && !items.isEmpty()) {
+            System.out.println();
+            System.out.println("Remove a " + kind + " (0 when you're done):");
+            for (int i = 0; i < items.size(); i++) {
+                System.out.println(" " + (i + 1) + ") " + items.get(i));
+            }
+            System.out.print("Your choice: ");
+
+            int number = readNumber(scanner.nextLine().trim());
+
+            if (number == 0) {
+                removing = false;
+            } else if (number >= 1 && number <= items.size()) {
+                System.out.println(items.get(number - 1) + " removed");
+                items.remove(number - 1);
+            } else {
+                System.out.println("That is not an option");
+            }
+        }
     }
 
     private void addDrink(Order order) {
@@ -211,8 +301,7 @@ public class UserInterface {
         StringBuilder text = new StringBuilder();
 
         String toasted = sandwich.isToasted() ? ", toasted" : "";
-        text.append(String.format("%-40s $%.2f%n", "Sandwich: " + sandwich.getSize() + "\" " + sandwich.getBread() + toasted, sandwich.getPrice()));
-
+        text.append(String.format("%-40s $%.2f%n", sandwich.getName() + ": " + sandwich.getSize() + "\" " + sandwich.getBread() + toasted, sandwich.getPrice()));
         for (Topping topping : sandwich.getToppings()) {
             String extra = "";
             if (topping instanceof PremiumTopping premium && premium.isExtra()) {
