@@ -58,7 +58,7 @@ public class UserInterface {
                 case "1" -> addSandwich(order);
                 case "2" -> addDrink(order);
                 case "3" -> addChips(order);
-                case "4" -> checkout();
+                case "4" -> checkout(order);
                 case "0" -> {
                     System.out.println("Order Canceled");
                     ordering = false;
@@ -143,9 +143,55 @@ public class UserInterface {
 
     }
 
-    private void checkout() {
-        System.out.println("TODO: checkout");
+    private void checkout(Order order) {
+        System.out.println();
+        System.out.println("=== Checkout ===");
+        System.out.println(builderOrderText(order));
     }
+
+    private String builderOrderText(Order order) {
+        StringBuilder text = new StringBuilder();
+
+        for (Priceable item: order.getItems()) {
+            if (item instanceof Sandwich sandwich) {
+                text.append(describeSandwich(sandwich));
+            } else if (item instanceof Drink drink) {
+                text.append(String.format("%-40s $%.2f%n", "Drink: " + drink.getFlavor() + ", " + drink.getSize(), drink.getPrice()));
+            } else if (item instanceof Chips chips) {
+                text.append(String.format("%-40s $%.2f%n", "Chips: " + chips.getChipType(), chips.getPrice()));
+            }
+        }
+
+        text.append(String.format("%n%-40s $%.2f%n", "Total:", order.getTotal()));
+
+        return text.toString();
+    }
+
+    private String describeSandwich(Sandwich sandwich) {
+        StringBuilder text = new StringBuilder();
+
+        String toasted = sandwich.isToasted() ? ", toasted" : "";
+        text.append(String.format("%-40s $%.2f%n", "Sandwich: " + sandwich.getSize() + "\" " + sandwich.getBread() + toasted, sandwich.getPrice()));
+
+        for (Topping topping : sandwich.getToppings()) {
+            String extra = "";
+            if (topping instanceof PremiumTopping premium && premium.isExtra()) {
+                extra = " (extra)";
+            }
+            text.append(String.format("    %s%s%n", topping.getName(), extra));
+        }
+
+        if (!sandwich.getSauces().isEmpty()) {
+            text.append(String.format("    Sauces: %s%n", String.join(", ", sandwich.getSauces())));
+        }
+
+        if (!sandwich.getSides().isEmpty()) {
+            text.append(String.format("    Sides: %s%n", String.join(", ", sandwich.getSides())));
+        }
+
+        return text.toString();
+    }
+
 
     private String chooseBread() {
         System.out.println("Choose your bread:");
