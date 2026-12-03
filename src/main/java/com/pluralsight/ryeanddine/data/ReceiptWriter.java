@@ -11,6 +11,7 @@ public class ReceiptWriter {
         LocalDateTime now = LocalDateTime.now();
 
         DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyyMMdd-HHmmss");
+        DateTimeFormatter dateFormatter = DateTimeFormatter.ofPattern("MMMM dd, yyyy hh:mm a");
 
         String fileName = now.format(formatter) + ".txt";
 
@@ -19,6 +20,13 @@ public class ReceiptWriter {
         File receiptFile = new File(receiptsFolder, fileName);
 
         try (BufferedWriter writer = new BufferedWriter(new FileWriter(receiptFile))) {
+
+            writer.write("========== Rye and Dine ==========");
+            writer.newLine();
+            writer.write(now.format(dateFormatter));
+            writer.newLine();
+            writer.newLine();
+
             writer.write(receiptText);
         }
     }
