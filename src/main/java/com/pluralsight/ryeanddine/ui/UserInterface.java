@@ -17,11 +17,11 @@ public class UserInterface {
     private Scanner scanner = new Scanner(System.in);
 
     public void runHomeScreen() {
+        displayWelcomeBanner();
+
         boolean running = true;
 
         while (running) {
-            System.out.println();
-            System.out.println("=== Rye and Dine ===");
             System.out.println("1) New Order");
             System.out.println("0) Exit");
             System.out.print("Choose an option: ");
@@ -424,6 +424,21 @@ public class UserInterface {
             }
         }
         return chosen;
+    }
+
+    private void displayWelcomeBanner() {
+        System.out.println();
+        System.out.println("==================================================");
+        System.out.println("                                                    ");
+        System.out.println("              R Y E   &   D I N E                  ");
+        System.out.println("                                                    ");
+        System.out.println("          FRESHLY MADE. PERFECTLY SERVED.           ");
+        System.out.println("                                                    ");
+        System.out.println("       ------------------------------------         ");
+        System.out.println("          Crafted Fresh, Just the Way You Like      ");
+        System.out.println("                                                    ");
+        System.out.println("==================================================");
+        System.out.println();
     }
 
     private int readNumber(String input) {
