@@ -21,7 +21,7 @@ An app for a custom sandwich shop. A customer builds an order one item at a time
 4. After you confirm an order, look for the receipt in the receipts folder in the project folder
 
 ## Interesting code
-An order can hold sandwiches, drinks, and chips, and they are all priced differently. Order does not need to know which kind each item is. Every item implements Priceable, so the total is just a loop that asks each item for its price and adds them up.Each class works out its own price. A sandwich adds the bread price for its size to the price of each topping, a drink looks up its size, and chips always cost the same.
+An order can hold sandwiches, drinks, and chips, and they are all priced differently. Order does not need to know which kind each item is. Every item implements Priceable, so the total is just a loop that asks each item for its price and adds them up. Each class works out its own price. A sandwich adds the bread price for its size to the price of each topping, a drink looks up its size, and chips always cost the same.
 ```java
 public BigDecimal getTotal() {
     BigDecimal total = BigDecimal.ZERO;
