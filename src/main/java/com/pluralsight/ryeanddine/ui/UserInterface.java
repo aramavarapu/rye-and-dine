@@ -40,6 +40,7 @@ public class UserInterface {
     }
 
     private void runOrderScreen() {
+        System.out.println();
         Order order = new Order();
         boolean ordering = true;
 
@@ -191,6 +192,7 @@ public class UserInterface {
     }
 
     private void addDrink(Order order) {
+        System.out.println();
         System.out.println("--- Add Drink ---");
 
         System.out.print("Choose a size (Small, Medium, or Large): ");
@@ -213,6 +215,7 @@ public class UserInterface {
     }
 
     private void addChips(Order order) {
+        System.out.println();
         System.out.println("--- Add Chips ---");
 
         String chipType = askForText("Choose your chip type: ");
@@ -225,6 +228,7 @@ public class UserInterface {
     }
 
     private void displayOrder(Order order) {
+        System.out.println();
         System.out.println("--- Order So Far ---");
 
 

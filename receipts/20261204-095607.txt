@@ -1,0 +1,24 @@
+========== Rye and Dine ==========
+December 04, 2026 09:56 AM
+
+Sandwich: 8" White, toasted              $12.10
+    Chicken (extra)
+    American (extra)
+    Lettuce
+    Peppers
+    Onions
+    Cucumbers
+    Sauces: Italian
+Drink: Fanta, large                      $3.00
+Chips: Cheetos                           $1.50
+Italian Sub: 12" White, toasted          $16.75
+    Salami
+    Ham
+    Provolone
+    Lettuce
+    Tomatoes
+    Onions
+    Peppers
+    Sauces: Italian
+
+Total:                                   $33.35
